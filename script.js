@@ -23,7 +23,28 @@ const products=[
 [14,"Garden Tool Set","W WORLD 07","Farming Tools",799,"own","🧰","Basic hand tools for garden work."],
 [15,"Silkworm Bed Disinfectant","Partner Brand","Sericulture Products",650,"partner","🧼","Follow the product label."],
 [16,"Solar LED Farm Light","Partner Brand","Solar Products",2100,"partner","🔆","Outdoor solar LED light."]
-].map(a=>({id:a[0],name:a[1],brand:a[2],category:a[3],price:a[4],owner:a[5],icon:a[6],desc:a[7]}));
+ ].map(a=>({id:a[0],name:a[1],brand:a[2],category:a[3],price:a[4],owner:a[5],icon:a[6],desc:a[7]}));
+// Product names and descriptions in Kannada and Telugu.
+const productTranslations={
+1:{kn:["ತರಕಾರಿ ಬೀಜಗಳ ಪ್ಯಾಕ್","ಋತುಮಾನಕ್ಕೆ ತಕ್ಕ ತರಕಾರಿ ಬೀಜಗಳ ಸಂಗ್ರಹ."],te:["కూరగాయల విత్తనాల ప్యాక్","సీజన్‌కు అనువైన కూరగాయల విత్తనాల సేకరణ."]},
+2:{kn:["ಹೈಬ್ರಿಡ್ ಟೊಮೇಟೊ ಬೀಜಗಳು","ಹೈಬ್ರಿಡ್ ಟೊಮೇಟೊ ಬೀಜಗಳ ಪ್ಯಾಕೆಟ್."],te:["హైబ్రిడ్ టమాటా విత్తనాలు","హైబ్రిడ్ టమాటా విత్తనాల ప్యాకెట్."]},
+3:{kn:["2 ಲೀಟರ್ ಕೈ ಸ್ಪ್ರೇಯರ್","ಸುಲಭವಾಗಿ ಬಳಸಬಹುದಾದ ಒತ್ತಡದ ಕೈ ಸ್ಪ್ರೇಯರ್."],te:["2 లీటర్ల హ్యాండ్ స్ప్రేయర్","సులభంగా ఉపయోగించగల ప్రెషర్ హ్యాండ్ స్ప్రేయర్."]},
+4:{kn:["ಡ್ರಿಪ್ ನೀರಾವರಿ ಕಿಟ್","ಡ್ರಿಪ್ ನೀರಾವರಿ ಆರಂಭಿಸಲು ಬೇಕಾದ ಕಿಟ್."],te:["డ్రిప్ ఇరిగేషన్ కిట్","బిందు సేద్యం ప్రారంభించడానికి అవసరమైన కిట్."]},
+5:{kn:["ಡಿಜಿಟಲ್ ಮಣ್ಣಿನ pH ಮೀಟರ್","ಮಣ್ಣಿನ pH ಪರೀಕ್ಷಿಸಲು ಬಳಸುವ ಪೋರ್ಟಬಲ್ ಮೀಟರ್."],te:["డిజిటల్ మట్టి pH మీటర్","మట్టి pH పరీక్షించడానికి ఉపయోగించే పోర్టబుల్ మీటర్."]},
+6:{kn:["ಜಾನುವಾರು ಆಹಾರ ಪೂರಕ","ಬಳಸುವ ಮೊದಲು ಉತ್ಪನ್ನದ ಲೇಬಲ್‌ನಲ್ಲಿರುವ ಸೂಚನೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."],te:["పశువుల ఆహార సప్లిమెంట్","ఉపయోగించే ముందు ఉత్పత్తి లేబుల్‌లోని సూచనలు చదవండి."]},
+7:{kn:["ಹಾಲು ಕರೆಯುವ ಯಂತ್ರದ ಲೈನರ್","ಹಾಲು ಕರೆಯುವ ಯಂತ್ರಕ್ಕೆ ಬದಲಾಯಿಸುವ ಲೈನರ್."],te:["మిల్కింగ్ మెషిన్ లైనర్","పాల పితికే యంత్రానికి మార్చి అమర్చే లైనర్."]},
+8:{kn:["ರೇಷ್ಮೆ ಹುಳು ಸಾಕಣೆ ಟ್ರೇ","ರೇಷ್ಮೆ ಹುಳು ಸಾಕಣೆಗೆ ಮರುಬಳಕೆ ಮಾಡಬಹುದಾದ ಟ್ರೇ."],te:["పట్టుపురుగుల పెంపకం ట్రే","పట్టుపురుగుల పెంపకానికి మళ్లీ ఉపయోగించగల ట్రే."]},
+9:{kn:["ಹಿಪ್ಪುನೇರಳೆ ಕತ್ತರಿಸುವ ಕತ್ತರಿ","ಹಿಪ್ಪುನೇರಳೆ ಗಿಡಗಳ ಕೊಂಬೆ ಕತ್ತರಿಸಲು ಬಳಸುವ ಸಾಧನ."],te:["మల్బరీ కత్తిరింపు కత్తెర","మల్బరీ మొక్కల కొమ్మలను కత్తిరించడానికి ఉపయోగించే పరికరం."]},
+10:{kn:["10A ಸೌರ ಚಾರ್ಜ್ ಕಂಟ್ರೋಲರ್","ಸೌರ ಬ್ಯಾಟರಿಯ ಚಾರ್ಜಿಂಗ್ ನಿಯಂತ್ರಕ."],te:["10A సోలార్ ఛార్జ్ కంట్రోలర్","సోలార్ బ్యాటరీ ఛార్జింగ్‌ను నియంత్రించే పరికరం."]},
+11:{kn:["12V DC ನೀರಿನ ಪಂಪ್","12 ವೋಲ್ಟ್ DC ನೀರಿನ ಪಂಪ್."],te:["12V DC నీటి పంపు","12 వోల్ట్ DC నీటి పంపు."]},
+12:{kn:["ಸಾವಯವ ಬೇವಿನ ಹಿಂಡಿ","ಮಣ್ಣಿನ ಸುಧಾರಣೆಗೆ ಬಳಸುವ ಸಾವಯವ ಉತ್ಪನ್ನ."],te:["సేంద్రీయ వేప పిండి","మట్టి మెరుగుదలకు ఉపయోగించే సేంద్రీయ ఉత్పత్తి."]},
+13:{kn:["ಮಿನಿ ಪವರ್ ವೀಡರ್","ಸಣ್ಣ ಜಮೀನಿನಲ್ಲಿ ಕಳೆ ನಿಯಂತ್ರಣಕ್ಕೆ ಬಳಸುವ ಯಂತ್ರ."],te:["మినీ పవర్ వీడర్","చిన్న పొలాల్లో కలుపు నియంత్రణకు ఉపయోగించే యంత్రం."]},
+14:{kn:["ತೋಟಗಾರಿಕೆ ಉಪಕರಣಗಳ ಸೆಟ್","ತೋಟದ ಕೆಲಸಗಳಿಗೆ ಬೇಕಾದ ಮೂಲ ಕೈ ಉಪಕರಣಗಳು."],te:["గార్డెన్ టూల్ సెట్","తోట పనులకు అవసరమైన ప్రాథమిక చేతి పనిముట్లు."]},
+15:{kn:["ರೇಷ್ಮೆ ಹುಳು ಹಾಸಿಗೆ ಸೋಂಕುನಾಶಕ","ಬಳಸುವಾಗ ಉತ್ಪನ್ನದ ಲೇಬಲ್‌ನ ಸೂಚನೆಗಳನ್ನು ಪಾಲಿಸಿ."],te:["పట్టుపురుగుల బెడ్ క్రిమిసంహారకం","ఉపయోగించే సమయంలో ఉత్పత్తి లేబుల్ సూచనలు పాటించండి."]},
+16:{kn:["ಸೌರ LED ಕೃಷಿ ದೀಪ","ಹೊರಾಂಗಣ ಬಳಕೆಗೆ ಸೌರ LED ದೀಪ."],te:["సోలార్ LED వ్యవసాయ లైట్","బయట ఉపయోగించడానికి సోలార్ LED లైట్."]}
+};
+function productName(p){return p["name_"+language]|| (language==="en"?p.name:(productTranslations[p.id]?.[language]?.[0]||p.name))}
+function productDescription(p){return p["desc_"+language]|| (language==="en"?p.desc:(productTranslations[p.id]?.[language]?.[1]||p.desc))}
 const agri=[["🌱","Soil Health","Understand soil testing, organic matter and balanced nutrient management."],["💧","Water Management","Plan irrigation schedules and reduce water wastage."],["🌾","Crop Planning","Choose suitable crops and plan seasonal farm activities."]];
 const dairy=[["🥬","Balanced Feed"],["🚰","Clean Water"],["🧹","Shed Hygiene"]];
 const seri=[["🌿","Mulberry Care"],["🌡️","Rearing Environment"],["🧼","Hygiene"]];
@@ -31,8 +52,8 @@ const articles=[["Agriculture","🌱","Simple Steps for Better Soil Health","Soi
 const places=[["🏞️","Nandi Hills","A scenic hill destination near Bengaluru."],["🏛️","Mysuru","Explore heritage buildings, gardens and local culture."],["🌳","Coorg","Discover green landscapes, coffee estates and nature."]];
 let language="en",owner="all",blogCategory="all",cart=[];
 const el=id=>document.getElementById(id),tr=k=>words[language][k]||words.en[k]||k;
-function translate(lang){language=lang;document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(n=>{let v=tr(n.dataset.i18n);if(v)n.textContent=v});document.querySelectorAll("[data-i18n-placeholder]").forEach(n=>n.placeholder=tr(n.dataset.i18nPlaceholder));document.querySelectorAll(".lang").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));renderProducts();renderCart();renderCards();renderCocoonRates();}
-function renderProducts(){let s=el("productSearchInput").value.toLowerCase().trim(),c=el("categoryFilter").value,b=el("brandFilter").value,pf=el("priceFilter").value;let list=products.filter(p=>(owner==="all"||p.owner===owner)&&(c==="all"||p.category===c)&&(b==="all"||p.brand===b)&&(!s||[p.name,p.brand,p.category,p.desc].join(" ").toLowerCase().includes(s))&&priceOk(p.price,pf));el("productGrid").innerHTML=list.map(p=>`<article class="product"><div class="visual"><span class="badge">${p.owner==="own"?tr("own"):tr("partner")}</span>${p.icon}</div><div class="pinfo"><small>${p.category} · ${p.brand}</small><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${money(p.price)}</div><button class="add" data-add="${p.id}">＋ ${tr("add")}</button></div></article>`).join("");el("productCountText").textContent=`${list.length} ${tr("items")}`;el("emptyProductsState").classList.toggle("hidden",list.length>0)}
+function translate(lang){language=lang;document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(n=>{let v=tr(n.dataset.i18n);if(v)n.textContent=v});document.querySelectorAll("[data-i18n-placeholder]").forEach(n=>n.placeholder=tr(n.dataset.i18nPlaceholder));document.querySelectorAll(".lang").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));renderProducts();renderCart();renderCards();renderBlog();renderTravel();renderCocoonRates();}
+function renderProducts(){let s=el("productSearchInput").value.toLowerCase().trim(),c=el("categoryFilter").value,b=el("brandFilter").value,pf=el("priceFilter").value;let list=products.filter(p=>(owner==="all"||p.owner===owner)&&(c==="all"||p.category===c)&&(b==="all"||p.brand===b)&&(!s||[p.name,productName(p),p.brand,p.category,p.desc,productDescription(p)].join(" ").toLowerCase().includes(s))&&priceOk(p.price,pf));el("productGrid").innerHTML=list.map(p=>`<article class="product"><div class="visual"><span class="badge">${p.owner==="own"?tr("own"):tr("partner")}</span>${p.image_url?`<img class="product-photo" src="${escapeHtml(p.image_url)}" alt="${escapeHtml(productName(p))}">`:p.icon}</div><div class="pinfo"><small>${p.category} · ${p.brand}</small><h3>${productName(p)}</h3><p>${productDescription(p)}</p><div class="price">${money(p.price)}</div><button class="add" data-add="${p.id}">＋ ${tr("add")}</button></div></article>`).join("");el("productCountText").textContent=`${list.length} ${tr("items")}`;el("emptyProductsState").classList.toggle("hidden",list.length>0)}
 function priceOk(n,f){return f==="all"||(f==="0-500"&&n<500)||(f==="500-2000"&&n>=500&&n<2000)||(f==="2000-10000"&&n>=2000&&n<=10000)||(f==="10000+"&&n>10000)}
 function initFilters(){[...new Set(products.map(p=>p.category))].forEach(v=>el("categoryFilter").add(new Option(v,v)));[...new Set(products.map(p=>p.brand))].forEach(v=>el("brandFilter").add(new Option(v,v)))}
 function add(id){let item=cart.find(x=>x.id===id);item?item.qty++:cart.push({id,qty:1});renderCart();toast(tr("added"))}
@@ -43,7 +64,7 @@ function closeCart(){el("cartDrawer").classList.remove("open");el("cartBackdrop"
 function toast(msg){let n=el("toastContainer");n.textContent=msg;n.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>n.classList.remove("show"),2200)}
 function placeOrder(){if(!cart.length){toast(tr("emptyCart"));return}let name=el("custName").value.trim(),mobile=el("custMobile").value.replace(/\D/g,""),address=el("custAddress").value.trim();if(!name||!mobile||!address){toast(tr("fillDetails"));return}if(!/^[6-9]\d{9}$/.test(mobile)){toast(tr("invalidMobile"));return}let total=0,lines=cart.map((x,i)=>{let p=products.find(y=>y.id===x.id),sub=p.price*x.qty;total+=sub;return `${i+1}. ${p.name} (${p.brand})\nQty: ${x.qty} x ${money(p.price)} = ${money(sub)}`});let msg=`*W WORLD 07 ORDER*\n\n${lines.join("\n\n")}\n\n*Total: ${money(total)}*\n\nCustomer: ${name}\nMobile: ${mobile}\nAddress: ${address}`;window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank","noopener")}
 function card(icon,title,desc){return `<article class="content-card"><div class="icon">${icon}</div><h3>${title}</h3><p>${desc}</p></article>`}
-function renderCards(){el("agriInfoGrid").innerHTML=agri.map(a=>card(...a)).join("");el("dairyGrid").innerHTML=dairy.map(a=>`<div>${a[0]} ${a[1]}</div>`).join("");el("sericultureGrid").innerHTML=seri.map(a=>`<div>${a[0]} ${a[1]}</div>`).join("");renderBlog();el("travelGrid").innerHTML=places.map(a=>card(...a)).join("")}
+function renderCards(){el("agriInfoGrid").innerHTML=agri.map(a=>card(...a)).join("");el("dairyGrid").innerHTML=dairy.map(a=>`<div>${a[0]} ${a[1]}</div>`).join("");el("sericultureGrid").innerHTML=seri.map(a=>`<div>${a[0]} ${a[1]}</div>`).join("");renderBlog();renderTravel()}
 function renderBlog(){let list=articles.filter(a=>blogCategory==="all"||a[0]===blogCategory);el("blogGrid").innerHTML=list.map(a=>`<article class="content-card"><div class="icon">${a[1]}</div><small>${a[0]}</small><h3>${a[2]}</h3><p>${a[3]}</p><button class="read" data-article="${articles.indexOf(a)}">${tr("read")} →</button></article>`).join("")}
 document.addEventListener("click",e=>{let a=e.target.closest("[data-add]");if(a)add(Number(a.dataset.add));let q=e.target.closest("[data-qty]");if(q)quantity(Number(q.dataset.qty),Number(q.dataset.delta));let r=e.target.closest("[data-remove]");if(r){cart=cart.filter(x=>x.id!==Number(r.dataset.remove));renderCart()}let o=e.target.closest("[data-owner]");if(o){owner=o.dataset.owner;document.querySelectorAll(".owner-tab").forEach(x=>x.classList.toggle("active",x===o));renderProducts()}let j=e.target.closest("[data-cat-jump]");if(j){el("categoryFilter").value=j.dataset.catJump;renderProducts()}let l=e.target.closest("[data-lang]");if(l)translate(l.dataset.lang);let bc=e.target.closest("[data-blog-cat]");if(bc){blogCategory=bc.dataset.blogCat;document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x===bc));renderBlog()}let ar=e.target.closest("[data-article]");if(ar){let a=articles[Number(ar.dataset.article)];alert(`${a[2]}\n\n${a[4]}`)}});
 ["productSearchInput","categoryFilter","brandFilter","priceFilter"].forEach(id=>el(id).addEventListener(id==="productSearchInput"?"input":"change",renderProducts));
@@ -52,13 +73,118 @@ el("resetFiltersBtn").addEventListener("click",reset);el("openCartBtn").addEvent
 el("contactForm").addEventListener("submit",e=>{e.preventDefault();let name=el("contactName").value.trim(),phone=el("contactPhone").value.replace(/\D/g,""),topic=el("contactTopic").value,msg=el("contactMessage").value.trim();if(!/^[6-9]\d{9}$/.test(phone)){toast(tr("invalidMobile"));return}let text=`W WORLD 07 ENQUIRY\nName: ${name}\nMobile: ${phone}\nSubject: ${topic}\nMessage: ${msg}`;window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,"_blank","noopener")});
 el("mobileMenuBtn").addEventListener("click",()=>el("mainNav").classList.toggle("open"));el("mainNav").addEventListener("click",e=>{if(e.target.closest("a"))el("mainNav").classList.remove("open")});
 
-// Daily silk cocoon rates: saved locally in this browser (localStorage).
-const RATE_STORAGE_KEY="wworld07_cocoon_rates_v1";
-const MARKET_NAMES={Kolar:{en:"Kolar",kn:"ಕೋಲಾರ",te:"కోలార్"},Shidlaghatta:{en:"Shidlaghatta",kn:"ಶಿಡ್ಲಘಟ್ಟ",te:"శిడ్లఘట్ట"},Ramanagara:{en:"Ramanagara",kn:"ರಾಮನಗರ",te:"రామనగర"}};
-function loadCocoonRates(){try{return JSON.parse(localStorage.getItem(RATE_STORAGE_KEY)||"[]")}catch(e){return []}}
-function saveCocoonRates(rows){localStorage.setItem(RATE_STORAGE_KEY,JSON.stringify(rows))}
-function marketLabel(key){return MARKET_NAMES[key]?.[language]||key}
-function renderCocoonRates(){const rows=loadCocoonRates().sort((a,b)=>b.date.localeCompare(a.date)||a.market.localeCompare(b.market));const grid=el("cocoonMarketGrid");grid.innerHTML=["Kolar","Shidlaghatta","Ramanagara"].map(m=>{const latest=rows.find(r=>r.market===m);return `<article class="market-card"><div class="market-card-head"><span>🧵</span><h3>${marketLabel(m)}</h3></div><div class="rate-line"><span>${tr("whiteCocoon")}</span><b>${latest?money(latest.white):tr("notUpdated")}</b></div><div class="rate-line"><span>${tr("yellowCocoon")}</span><b>${latest?money(latest.yellow):tr("notUpdated")}</b></div><small>${latest?`${tr("lastUpdated")}: ${latest.date}`:tr("notUpdated")}</small></article>`}).join("");el("cocoonHistoryBody").innerHTML=rows.length?rows.map(r=>`<tr><td>${r.date}</td><td>${marketLabel(r.market)}</td><td>${money(r.white)}</td><td>${money(r.yellow)}</td></tr>`).join(""):`<tr><td colspan="4">${tr("noRates")}</td></tr>`}
-function initCocoonRates(){const today=new Date();el("rateDate").value=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;renderCocoonRates();el("toggleRateAdmin").addEventListener("click",()=>{const panel=el("rateAdminPanel");panel.classList.toggle("hidden");el("toggleRateAdmin").textContent=panel.classList.contains("hidden")?tr("openAdmin"):tr("closeAdmin")});el("cocoonRateForm").addEventListener("submit",e=>{e.preventDefault();const row={date:el("rateDate").value,market:el("rateMarket").value,white:Number(el("whiteRate").value),yellow:Number(el("yellowRate").value)};if(!row.date||row.white<0||row.yellow<0||!Number.isFinite(row.white)||!Number.isFinite(row.yellow)){alert("Please enter valid cocoon rates.");return}let rows=loadCocoonRates();rows=rows.filter(x=>!(x.date===row.date&&x.market===row.market));rows.push(row);saveCocoonRates(rows);renderCocoonRates();el("whiteRate").value="";el("yellowRate").value="";toast("Cocoon rate saved")});el("exportRatesBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(loadCocoonRates(),null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="wworld07-cocoon-rates-backup.json";a.click();URL.revokeObjectURL(url)});el("importRatesFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed)||parsed.some(x=>!x.date||!MARKET_NAMES[x.market]||!Number.isFinite(Number(x.white))||!Number.isFinite(Number(x.yellow))))throw new Error("Invalid backup");saveCocoonRates(parsed);renderCocoonRates();toast("Rate backup imported")}catch(err){alert("Could not import this backup file.")}e.target.value=""});el("clearRatesBtn").addEventListener("click",()=>{if(confirm("Delete all saved cocoon rates from this browser?")){saveCocoonRates([]);renderCocoonRates()}})}
 
+// Supabase cloud database configuration. Publishable key is intended for browser use.
+const SUPABASE_URL="https://gzowrthtmbqurfvffakv.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_QWh0QjlTVSVr49PUf1cjfg_hai94xn1";
+const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let cloudProducts=[],cloudContent=[],cloudRates=[],isAdmin=false,currentUser=null;
+const MARKET_NAMES={Kolar:{en:"Kolar",kn:"ಕೋಲಾರ",te:"కోలార్"},Shidlaghatta:{en:"Shidlaghatta",kn:"ಶಿಡ್ಲಘಟ್ಟ",te:"శిడ్లఘట్ట"},Ramanagara:{en:"Ramanagara",kn:"ರಾಮನಗರ",te:"రామనగర"}};
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function marketLabel(key){return MARKET_NAMES[key]?.[language]||key;}
+function mapProduct(r){return {...r,id:r.id,name:r.name_en,desc:r.desc_en||"",name_en:r.name_en,name_kn:r.name_kn||"",name_te:r.name_te||"",desc_en:r.desc_en||"",desc_kn:r.desc_kn||"",desc_te:r.desc_te||""};}
+function mapContent(r){return {...r,title:r["title_"+language]||r.title_en,summary:r["summary_"+language]||r.summary_en||"",body:r["body_"+language]||r.body_en||""};}
+async function loadProducts(){
+  if(!supabaseClient)return;
+  const {data,error}=await supabaseClient.from("products").select("*").eq("active",true).order("id");
+  if(error){console.warn("Products load:",error.message);return;}
+  cloudProducts=(data||[]).map(mapProduct);
+  if(cloudProducts.length){products.splice(0,products.length,...cloudProducts);refreshProductFilters();renderProducts();renderCart();}
+}
+async function loadContent(){
+  if(!supabaseClient)return;
+  const {data,error}=await supabaseClient.from("site_content").select("*").eq("published",true).order("created_at",{ascending:false});
+  if(error){console.warn("Content load:",error.message);return;}
+  cloudContent=data||[];
+  renderBlog();renderTravel();
+}
+async function loadRates(){
+  if(!supabaseClient)return;
+  const {data,error}=await supabaseClient.from("cocoon_rates").select("*").order("rate_date",{ascending:false});
+  if(error){console.warn("Rates load:",error.message);el("cocoonHistoryBody").innerHTML=`<tr><td colspan="4">Rates are temporarily unavailable.</td></tr>`;return;}
+  cloudRates=data||[];renderCocoonRates();
+}
+function refreshProductFilters(){
+  const cats=[...new Set(products.map(p=>p.category))],brands=[...new Set(products.map(p=>p.brand))];
+  const cf=el("categoryFilter"),bf=el("brandFilter"),oldC=cf.value,oldB=bf.value;
+  cf.innerHTML='<option value="all">All Categories</option>'+cats.map(x=>`<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join("");
+  bf.innerHTML='<option value="all">All Brands</option>'+brands.map(x=>`<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join("");
+  cf.value=cats.includes(oldC)?oldC:"all";bf.value=brands.includes(oldB)?oldB:"all";
+}
+function renderTravel(){
+  const rows=cloudContent.filter(x=>x.type==="travel");
+  if(!rows.length){el("travelGrid").innerHTML=places.map(a=>card(...a)).join("");return;}
+  el("travelGrid").innerHTML=rows.map(r=>{const x=mapContent(r);return `<article class="content-card">${r.image_url?`<img class="content-photo" src="${escapeHtml(r.image_url)}" alt="${escapeHtml(x.title)}">`:`<div class="icon">${escapeHtml(r.icon||"🧭")}</div>`}<h3>${escapeHtml(x.title)}</h3><p>${escapeHtml(x.summary)}</p><button class="read" data-content-read="${escapeHtml(r.id)}">Read more →</button></article>`}).join("");
+}
+function renderBlog(){
+  const rows=cloudContent.filter(x=>x.type==="blog");
+  if(!rows.length){let list=articles.filter(a=>blogCategory==="all"||a[0]===blogCategory);el("blogGrid").innerHTML=list.map(a=>`<article class="content-card"><div class="icon">${a[1]}</div><small>${a[0]}</small><h3>${a[2]}</h3><p>${a[3]}</p><button class="read" data-article="${articles.indexOf(a)}">${tr("read")} →</button></article>`).join("");return;}
+  const filtered=rows.filter(r=>blogCategory==="all"||r.category===blogCategory);
+  el("blogGrid").innerHTML=filtered.map(r=>{const x=mapContent(r);return `<article class="content-card">${r.image_url?`<img class="content-photo" src="${escapeHtml(r.image_url)}" alt="${escapeHtml(x.title)}">`:`<div class="icon">${escapeHtml(r.icon||"📝")}</div>`}<small>${escapeHtml(r.category||"")}</small><h3>${escapeHtml(x.title)}</h3><p>${escapeHtml(x.summary)}</p><button class="read" data-content-read="${escapeHtml(r.id)}">Read more →</button></article>`}).join("");
+}
+function renderCocoonRates(){
+  const rows=[...cloudRates].sort((a,b)=>b.rate_date.localeCompare(a.rate_date)||a.market.localeCompare(b.market));
+  el("cocoonMarketGrid").innerHTML=["Kolar","Shidlaghatta","Ramanagara"].map(m=>{const latest=rows.find(r=>r.market===m);return `<article class="market-card"><div class="market-card-head"><span>🧵</span><h3>${marketLabel(m)}</h3></div><div class="rate-line"><span>${tr("whiteCocoon")}</span><b>${latest?money(latest.white_rate):tr("notUpdated")}</b></div><div class="rate-line"><span>${tr("yellowCocoon")}</span><b>${latest?money(latest.yellow_rate):tr("notUpdated")}</b></div><small>${latest?`${tr("lastUpdated")}: ${latest.rate_date}`:tr("notUpdated")}</small></article>`}).join("");
+  el("cocoonHistoryBody").innerHTML=rows.length?rows.map(r=>`<tr><td>${r.rate_date}</td><td>${marketLabel(r.market)}</td><td>${money(r.white_rate)}</td><td>${money(r.yellow_rate)}</td></tr>`).join(""):`<tr><td colspan="4">${tr("noRates")}</td></tr>`;
+}
+function showAdminLogin(){
+  const old=el("adminLoginBox");if(old)old.remove();
+  const box=document.createElement("div");box.id="adminLoginBox";box.className="admin-login";
+  box.innerHTML=`<form id="adminLoginForm"><h3>Administrator Login</h3><label>Email<input id="adminEmail" type="email" autocomplete="username" required></label><label>Password<input id="adminPassword" type="password" autocomplete="current-password" required></label><button class="btn primary" type="submit">Login</button><p class="admin-message" id="adminLoginMessage"></p></form>`;
+  el("cocoon-rates").querySelector(".wrap").appendChild(box);
+  el("adminLoginForm").addEventListener("submit",async e=>{e.preventDefault();const msg=el("adminLoginMessage");msg.textContent="Signing in...";const {data,error}=await supabaseClient.auth.signInWithPassword({email:el("adminEmail").value.trim(),password:el("adminPassword").value});if(error){msg.textContent=error.message;return;}const role=data.user?.app_metadata?.role;if(role!=="admin"){await supabaseClient.auth.signOut();msg.textContent="This account does not have admin permission.";return;}isAdmin=true;currentUser=data.user;box.remove();showAdminDashboard();});
+}
+function showAdminDashboard(){
+  el("adminDashboard").classList.remove("hidden");el("adminStatus").textContent=`Signed in: ${currentUser?.email||"Administrator"}`;
+  document.querySelectorAll("[data-admin-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-admin-tab]").forEach(x=>x.classList.toggle("active",x===b));["product","content","rates"].forEach(k=>el("admin"+k[0].toUpperCase()+k.slice(1)+"Pane").classList.toggle("hidden",k!==b.dataset.adminTab));}));
+  bindAdminForms();refreshAdminLists();
+}
+async function requireAdmin(){if(!isAdmin||!supabaseClient)throw new Error("Please log in with an administrator account.");}
+async function uploadAdminImage(file){
+  if(!file)return null;
+  if(!file.type.startsWith("image/"))throw new Error("Please select an image file.");
+  if(file.size>5*1024*1024)throw new Error("Image must be smaller than 5 MB.");
+  const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"").toLowerCase()||"jpg";
+  const path=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  const {error}=await supabaseClient.storage.from("wworld07-media").upload(path,file,{upsert:false,contentType:file.type});
+  if(error)throw error;
+  return supabaseClient.storage.from("wworld07-media").getPublicUrl(path).data.publicUrl;
+}
+function clearProductForm(){el("adminProductForm").reset();el("editProductId").value="";el("saveProductBtn").textContent="Save Product";}
+function clearContentForm(){el("adminContentForm").reset();el("editContentId").value="";el("cPublished").checked=true;}
+function bindAdminForms(){
+  if(el("adminProductForm").dataset.bound)return;
+  el("adminProductForm").dataset.bound="1";
+  el("clearProductBtn").addEventListener("click",clearProductForm);
+  el("adminProductForm").addEventListener("submit",async e=>{e.preventDefault();try{await requireAdmin();const id=el("editProductId").value;const row={name_en:el("pNameEn").value.trim(),name_kn:el("pNameKn").value.trim()||null,name_te:el("pNameTe").value.trim()||null,brand:el("pBrand").value.trim(),category:el("pCategory").value.trim(),price:Number(el("pPrice").value),owner:el("pOwner").value,icon:el("pIcon").value.trim()||"🌱",desc_en:el("pDescEn").value.trim(),desc_kn:el("pDescKn").value.trim(),desc_te:el("pDescTe").value.trim(),active:true,updated_at:new Date().toISOString()};const photo=await uploadAdminImage(el("pImage").files[0]);if(photo)row.image_url=photo;let q=id?supabaseClient.from("products").update(row).eq("id",id):supabaseClient.from("products").insert(row);const {error}=await q;if(error)throw error;toast("Product saved online");clearProductForm();await loadProducts();refreshAdminLists();}catch(err){alert(err.message||"Could not save product.");}});
+  el("clearContentBtn").addEventListener("click",clearContentForm);
+  el("adminContentForm").addEventListener("submit",async e=>{e.preventDefault();try{await requireAdmin();const id=el("editContentId").value;const row={type:el("cType").value,category:el("cCategory").value.trim()||null,title_en:el("cTitleEn").value.trim(),title_kn:el("cTitleKn").value.trim()||null,title_te:el("cTitleTe").value.trim()||null,summary_en:el("cSummaryEn").value.trim(),summary_kn:el("cSummaryKn").value.trim(),summary_te:el("cSummaryTe").value.trim(),body_en:el("cBodyEn").value.trim(),body_kn:el("cBodyKn").value.trim(),body_te:el("cBodyTe").value.trim(),icon:el("cIcon").value.trim()||"📝",published:el("cPublished").checked,updated_at:new Date().toISOString()};const photo=await uploadAdminImage(el("cImage").files[0]);if(photo)row.image_url=photo;const q=id?supabaseClient.from("site_content").update(row).eq("id",id):supabaseClient.from("site_content").insert(row);const {error}=await q;if(error)throw error;toast("Content saved online");clearContentForm();await loadContent();refreshAdminLists();}catch(err){alert(err.message||"Could not save content.");}});
+  el("cocoonRateForm").addEventListener("submit",async e=>{e.preventDefault();try{await requireAdmin();const row={rate_date:el("rateDate").value,market:el("rateMarket").value,white_rate:Number(el("whiteRate").value),yellow_rate:Number(el("yellowRate").value)};const {error}=await supabaseClient.from("cocoon_rates").upsert(row,{onConflict:"rate_date,market"});if(error)throw error;toast("Cocoon rate saved online");el("whiteRate").value="";el("yellowRate").value="";await loadRates();}catch(err){alert(err.message||"Could not save rate.");}});
+  el("adminLogoutBtn").addEventListener("click",async()=>{await supabaseClient.auth.signOut();isAdmin=false;currentUser=null;el("adminDashboard").classList.add("hidden");toast("Logged out");});
+}
+async function refreshAdminLists(){
+  const {data:p}=await supabaseClient.from("products").select("*").order("id",{ascending:false});
+  el("adminProductsList").innerHTML=(p||[]).map(r=>`<div class="admin-row"><div><b>${escapeHtml(r.name_en)}</b><small>${escapeHtml(r.brand)} · ${money(r.price)} · ${r.active?"Active":"Hidden"}</small></div><div><button class="edit-item" data-edit-product="${r.id}">Edit</button><button class="delete-item" data-delete-product="${r.id}">Delete</button></div></div>`).join("")||"<p>No products saved yet.</p>";
+  const {data:c}=await supabaseClient.from("site_content").select("*").order("created_at",{ascending:false});
+  el("adminContentList").innerHTML=(c||[]).map(r=>`<div class="admin-row"><div><b>${escapeHtml(r.title_en)}</b><small>${r.type} · ${escapeHtml(r.category||"")} · ${r.published?"Published":"Draft"}</small></div><div><button class="edit-item" data-edit-content="${r.id}">Edit</button><button class="delete-item" data-delete-content="${r.id}">Delete</button></div></div>`).join("")||"<p>No blog or travel entries saved yet.</p>";
+}
+document.addEventListener("click",async e=>{
+ const ep=e.target.closest("[data-edit-product]");if(ep){const {data:r}=await supabaseClient.from("products").select("*").eq("id",ep.dataset.editProduct).single();if(!r)return;el("editProductId").value=r.id;for(const [id,key] of [["pNameEn","name_en"],["pNameKn","name_kn"],["pNameTe","name_te"],["pBrand","brand"],["pCategory","category"],["pPrice","price"],["pOwner","owner"],["pIcon","icon"],["pDescEn","desc_en"],["pDescKn","desc_kn"],["pDescTe","desc_te"]])el(id).value=r[key]??"";el("saveProductBtn").textContent="Update Product";el("adminProductPane").scrollIntoView({behavior:"smooth"});}
+ const dp=e.target.closest("[data-delete-product]");if(dp&&confirm("Delete this product?")){const {error}=await supabaseClient.from("products").delete().eq("id",dp.dataset.deleteProduct);if(error)alert(error.message);else{await loadProducts();refreshAdminLists();}}
+ const ec=e.target.closest("[data-edit-content]");if(ec){const {data:r}=await supabaseClient.from("site_content").select("*").eq("id",ec.dataset.editContent).single();if(!r)return;el("editContentId").value=r.id;for(const [id,key] of [["cType","type"],["cCategory","category"],["cTitleEn","title_en"],["cTitleKn","title_kn"],["cTitleTe","title_te"],["cSummaryEn","summary_en"],["cSummaryKn","summary_kn"],["cSummaryTe","summary_te"],["cBodyEn","body_en"],["cBodyKn","body_kn"],["cBodyTe","body_te"],["cIcon","icon"]])el(id).value=r[key]??"";el("cPublished").checked=!!r.published;el("adminContentPane").scrollIntoView({behavior:"smooth"});}
+ const dc=e.target.closest("[data-delete-content]");if(dc&&confirm("Delete this blog/travel entry?")){const {error}=await supabaseClient.from("site_content").delete().eq("id",dc.dataset.deleteContent);if(error)alert(error.message);else{await loadContent();refreshAdminLists();}}
+ const cr=e.target.closest("[data-content-read]");if(cr){const r=cloudContent.find(x=>x.id===cr.dataset.contentRead);if(r){const x=mapContent(r);alert(`${x.title}\n\n${x.body||x.summary}`);}}
+});
+function initCocoonRates(){
+ const today=new Date();el("rateDate").value=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+ el("toggleRateAdmin").addEventListener("click",()=>{if(!supabaseClient){alert("Database connection is unavailable.");return;}if(isAdmin){el("adminDashboard").classList.toggle("hidden");return;}showAdminLogin();});
+}
+async function initCloud(){
+ if(!supabaseClient){console.error("Supabase library not loaded.");return;}
+ const {data:{session}}=await supabaseClient.auth.getSession();
+ if(session?.user?.app_metadata?.role==="admin"){isAdmin=true;currentUser=session.user;showAdminDashboard();}
+ supabaseClient.auth.onAuthStateChange((_event,sessionNow)=>{if(sessionNow?.user?.app_metadata?.role==="admin"){isAdmin=true;currentUser=sessionNow.user;}});
+ await Promise.all([loadProducts(),loadContent(),loadRates()]);
+}
 el("year").textContent=new Date().getFullYear();initFilters();renderProducts();renderCart();renderCards();initCocoonRates();
+initCloud();
